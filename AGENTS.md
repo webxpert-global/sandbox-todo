@@ -14,7 +14,10 @@ Read this file fully before you change anything.
   - `test/e2e/`: end-to-end tests against a real server on a random port.
   - `docs/`: ADRs and runbooks. `roles/` and `.claude/` hold agent instructions. `.github/` holds CI, deploys and templates.
 - **External services:** none yet.
-- **Endpoints:** `GET /todos` returns `200` with a `Todo[]` body (`id`, `title`, `completed`, `createdAt`).
+- **Endpoints:**
+  - `GET /todos` returns `200` with a `Todo[]` body (`id`, `title`, `completed`, `createdAt`).
+  - `POST /todos` with `{ "title": "<1–200 chars after trimming>" }` returns `201`, the new `Todo` and a `Location: /todos/<id>` header. Invalid input returns `400`.
+- **Validation:** request input is strict. Unknown fields and wrong types return `400`; Fastify's default type coercion and removal of extra fields are turned off in `buildApp`.
 
 ## 2. Commands
 
