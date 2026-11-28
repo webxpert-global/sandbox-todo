@@ -2,6 +2,17 @@
 
 Starting point for every project: SafeOps, client and personal work. It is stack-neutral: the first Claude session in a new project fills in the stack, commands and CI.
 
+## sandbox-todo: run it
+
+A tiny to-do REST API (Node 22, TypeScript, Fastify, Vitest, pnpm) used to rehearse the agent workflow. You need Node 22+, pnpm and `just`.
+
+```powershell
+just setup
+just run
+```
+
+`just run` listens on `$PORT` (default 3000). Then `curl http://localhost:3000/todos`. Use `just lint`, `just test` and `just e2e` before opening a PR. The rules are in `AGENTS.md`.
+
 ## What's inside
 
 | Path | Purpose |

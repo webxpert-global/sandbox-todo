@@ -1,40 +1,44 @@
-# Same verbs in every project. The bootstrap session replaces each TODO with the real command.
-# `just run` must listen on $PORT so parallel worktrees don't collide.
+# Same verbs in every project. Stack: Node 22 + TypeScript + Fastify + Vitest, via pnpm.
+# `just run` listens on $PORT so parallel worktrees don't collide.
 
 set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
 
 default:
     @just --list
 
-# Install dependencies
+# Install dependencies (exactly what the lockfile says)
 setup:
-    @echo "TODO setup: install dependencies for this stack"
+    pnpm install --frozen-lockfile
 
-# Run the app locally on $PORT
+# Run the app locally on $PORT (default 3000), reloading on change
 run:
-    @echo "TODO run: start the app on the PORT environment variable"
+    pnpm dev
+
+# Compile TypeScript to dist/
+build:
+    pnpm build
 
 # Unit tests
 test:
-    @echo "TODO test: run unit tests"
+    pnpm test
 
-# Lint and format check
+# Lint, format check and type check
 lint:
-    @echo "TODO lint: run linter and formatter check"
+    pnpm lint
 
-# End-to-end tests
+# End-to-end tests against a real server on a random port
 e2e:
-    @echo "TODO e2e: run end-to-end tests"
+    pnpm test:e2e
 
 # Everything CI runs
-ci: lint test
+ci: lint test e2e
 
 # Run by the pre-commit hook; keep it fast
 pre-commit: lint
 
 # Called by the deploy workflows
 deploy-staging:
-    @echo "TODO deploy-staging"
+    @echo "TODO deploy-staging: no staging target defined yet"
 
 deploy-prod:
-    @echo "TODO deploy-prod"
+    @echo "TODO deploy-prod: no production target defined yet"
