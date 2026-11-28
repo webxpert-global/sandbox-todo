@@ -1,7 +1,10 @@
+import { randomUUID } from "node:crypto";
 import type { Todo } from "./todo.js";
 
 export interface TodoStore {
   list(): Todo[];
+  /** Adds a new, not-completed to-do. The store generates `id` and `createdAt`. */
+  create(title: string): Todo;
 }
 
 /** In-memory store. Data is lost on restart; good enough until we pick a database. */
@@ -9,6 +12,16 @@ export function createMemoryStore(initial: Todo[] = []): TodoStore {
   const todos = initial.map((t) => ({ ...t }));
   return {
     list: () => todos.map((t) => ({ ...t })),
+    create: (title) => {
+      const todo: Todo = {
+        id: randomUUID(),
+        title,
+        completed: false,
+        createdAt: new Date().toISOString(),
+      };
+      todos.push(todo);
+      return { ...todo };
+    },
   };
 }
 
