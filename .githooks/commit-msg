@@ -1,0 +1,5 @@
+#!/bin/sh
+# Adds "Agent: <name>" from `git config agent.name` (set per worktree by /start-task).
+agent=$(git config --get agent.name)
+[ -z "$agent" ] && exit 0
+git interpret-trailers --in-place --if-exists doNothing --trailer "Agent: $agent" "$1"

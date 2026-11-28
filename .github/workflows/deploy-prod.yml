@@ -1,0 +1,22 @@
+name: deploy-prod
+
+# Runs when a human publishes a GitHub release. The `production` environment
+# must have "Required reviewers" set, so a human approves every deploy.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: extractions/setup-just@v2
+      - run: just setup
+      - run: just deploy-prod
